@@ -37,9 +37,9 @@ To train a new model, you need to understand what the fields in the config file 
 `mask_phonemes` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking phoneme representation of words into learning process (passing them in grapheme representation; works only if phonetization module is presented in the text preprocessing)
 `word_level_prob` - if True, the stress and phoneme masking will be applied to individual words, otherwise to the entire sentence.
 
-`shuffle` - whether to shuffle the data for training
-`optimize` - if true, then the training batches will be formed from sentences that are close in length
-`len_diff` - what difference in length is acceptable for sentences in a single batch
+`shuffle` - whether to shuffle the data for training  
+`optimize` - if true, then the training batches will be formed from sentences that are close in length  
+`len_diff` - what difference in length is acceptable for sentences in a single batch  
 
 ## Audio Parameters
 ## Model Parameters
