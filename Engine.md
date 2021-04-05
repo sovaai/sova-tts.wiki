@@ -3,6 +3,18 @@ Main page: [sova-tts-engine](https://github.com/sovaai/sova-tts-engine)
 # Info
 The Tacotron2 network is used as the main synthesis engine. We took its [implementation from NVIDIA](https://github.com/NVIDIA/tacotron2), added various improvements that might be found in articles, and made the code more user-friendly.
 
+# How to train a new model
+
+First of all you need to you need to install all dependencies (which can be found in the reuqirements.txt) and convert the dataset to the LJ Speech format, where each line contains relative path to the audio file and its text, separated by "|" sign, e.g.:
+
+> wavs/000000.wav|С трев+ожным ч+увством бер+усь я з+а пер+о.
+
+After that configure the config file as needed, or just use the default one, filling in the values of parameters `output_dir`, `training_files`, `validation_files` and `audios_path` (so that together with the relative path to the audio, the full path is obtained).
+
+When everything is ready, launch the training process: 
+* in case if you changed hparams.yaml inside the 'data' folder: `python train.py`
+* in case if you have some other config file: `python train.py -p path/to/hparams.yaml`
+
 # Config explanation
 To train a new model, you need to understand what the fields in the config file mean. Many of them are taken from the NVIDIA repository, and many have been added by us. Below are the parameters of the configuration file that you most likely want to change.
 
@@ -89,5 +101,3 @@ To train a new model, you need to understand what the fields in the config file 
 `p_tf_val` - probability with which frames will be treated in conventional teacher forcing mode during validation 
 
 `global_mean_npy` - path to the numpy file, containing global mean value for the dataset
-
-# How to train new model
