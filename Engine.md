@@ -80,13 +80,14 @@ To train a new model, you need to understand what the fields in the config file 
 `max_gaf` - minimal value of the gradient adaptive factor  
 
 ## Teacher forcing control
-`tf_replacement` "none"
+`tf_replacement` - type of the mechanism that limits usage of the teacher forcing; possible entries:
+  * 'none' - teacher forcing is always used
+  * 'global_mean' - some frames will be replaced by dataset global mean value
+  * 'decoder_output' - some frames will be replaced by decoder outputs from previous step
 
-# p_tf_train, p_tf_val: probability with which frames will be treated in conventional teacher forcing mode
-# during training and validation respectively
-`p_tf_train` 1.0
-`p_tf_val` 1.0
+`p_tf_train` - probability with which frames will be treated in conventional teacher forcing mode during training  
+`p_tf_val` - probability with which frames will be treated in conventional teacher forcing mode during validation 
 
-`global_mean_npy`
+`global_mean_npy` - path to the numpy file, containing global mean value for the dataset
 
 # How to train new model
