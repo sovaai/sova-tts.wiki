@@ -1,15 +1,17 @@
-Main page: [sova-tts-engine](https://github.com/sovaai/sova-tts-engine)
+**Main page: [sova-tts-engine](https://github.com/sovaai/sova-tts-engine)**
 
 # Info
 The Tacotron2 network is used as the main synthesis engine. We took its [implementation from NVIDIA](https://github.com/NVIDIA/tacotron2), added various improvements that might be found in articles, and made the code more user-friendly.
 
 # How to train a new model
 
-First of all you need to you need to install all dependencies (which can be found in the reuqirements.txt) and convert the dataset to the LJ Speech format, where each line contains relative path to the audio file and its text, separated by "|" sign, e.g.:
+First of all you need to install all dependencies (which can be found in the reuqirements.txt) and convert the dataset to the LJ Speech format, where each line contains relative path to the audio file and its text, separated by "|" sign, e.g.:
 
 > wavs/000000.wav|С трев+ожным ч+увством бер+усь я з+а пер+о.
 
-After that configure the config file as needed, or just use the default one, filling in the values of parameters `output_dir`, `training_files`, `validation_files` and `audios_path` (so that together with the relative path to the audio, the full path is obtained).
+Then divide it into two files: the training list (90% of the data) and the validation list (10% of the data).
+
+After that configure the config file as needed, or just use the default one, filling in the values of parameters `output_dir` (where to save checkpoints), `training_files` (path to the training list), `validation_files` (path to the validation list) and `audios_path` (path to the audio folder, so that together with the relative path to the audio, the full path is obtained).
 
 When everything is ready, launch the training process: 
 * in case if you changed hparams.yaml inside the 'data' folder: `python train.py`
@@ -33,7 +35,7 @@ To train a new model, you need to understand what the fields in the config file 
 `seed` - just seed  
 `fp16_run` - if True, calculations with fp16 accuracy will be performed where possible   
 
-`ignore_laysers` - layers that should not be loaded from the checkpoint (only when `warm_start==True`) 
+`ignore_laysers` - layers that should not be loaded from the checkpoint (only when `warm_start==True`)  
 `ignore_mismatched_layers` - if True, layers from the checkpoint whose dimension differs from the layers of the same name in the model will not be loaded  
 
 ## Data Parameters  
@@ -46,7 +48,7 @@ To train a new model, you need to understand what the fields in the config file 
 `text_handler_cfg` - path to the text handler configuration file. If omitted, the text handler will be created based on the `charset` parameter
 
 `mask_stress` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking stressed words into learning process (passing them unstressed)
-`mask_phonemes` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking phoneme representation of words into learning process (passing them in grapheme representation; works only if phonetization module is presented in the text preprocessing)
+`mask_phonemes` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking phoneme representation of words into learning process (passing them in grapheme representation; works only if phonetization module is presented in the text preprocessing)  
 `word_level_prob` - if True, the stress and phoneme masking will be applied to individual words, otherwise to the entire sentence.
 
 `shuffle` - whether to shuffle the data for training  
