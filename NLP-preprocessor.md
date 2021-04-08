@@ -45,6 +45,11 @@ results in
 ```
 ## Handler
 
+Let us say you need to prepare a text for transfer to the speech synthesis system. There are two options: training and inference. You need the Handler class in both cases.
+
+### Training
+### Inference
+
 # How to add new module
 
 # How to add new language
