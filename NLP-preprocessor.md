@@ -2,7 +2,7 @@
 
 # Info
 
-This package was created in order to construct, on a modular basis, the text processors necessary to obtain a text prepared for submission to speech synthesis systems. At the moment, only Russian and English languages are supported. There is only basic support for English (see [Basic functionality]()); following modules modules are implemented for Russian:
+This package was created in order to construct, on a modular basis, the text processors necessary to obtain a text prepared for submission to speech synthesis systems. At the moment, only Russian and English languages are supported. There is only basic support for English (see [Basic functionality](https://github.com/sovaai/sova-tts/wiki/NLP-preprocessor#basic-functionality)); following modules modules are implemented for Russian:
 
 * Е-to-Э replacement module based on [dictionary](http://dataset.sova.ai/SOVA-TTS/tps_data/e.dict)
 * Е-to-Ё replacement module based on [dictionary](http://dataset.sova.ai/SOVA-TTS/tps_data/yo.dict)
@@ -76,7 +76,48 @@ print(vector)
 [16, 12, 38, 14, 40, 14, 36, 12, 45, 17, 14, 12, 21, 23, 26, 12, 15, 42, 12, 37, 23, 33, 31, 34, 32, 4, 12, 18, 14, 9, 12, 28, 29, 12, 35, 14, 26, 43, 39, 23, 16, 42, 24, 12, 44, 25, 22, 19, 27, 30, 26, 46, 31, 3]
 ```
 
-### Connecting modules 
+### Connecting modules
+In case you need to prepare text for inference, you may need to connect various modules that improve the text sent for synthesis. For Russian language just use `from_charset` method of Handler class (`silent=True` allows loading in automatic mode the data required for the modules to work):
+
+```python
+from tps import Handler
+
+handler = Handler.from_charset("ru", silent=True)
+text = "В чащах юга жил бы цитрус? Да, но фальшивый экземпляр!"
+
+result = handler.process_text(text, keep_delimiters=False)
+print(result)
+```
+```
+в ч+ащах +юга ж+ил бы ц+итрус? да, но фальш+ивый экземпл+яр!
+```
+
+or, if you need to preserve delimiters:
+
+```python
+result = handler.process_text(text, keep_delimiters=True)
+print(result)
+```
+```
+['в ч+ащах +юга ж+ил бы ц+итрус?', <Pause.eos: 500ms>, 'да, но фальш+ивый экземпл+яр!']
+```
+also there is possibility to pass the user dictionary and necessary cleaner functions (including custom ones)
+
+```python
+text = "TTS     -    это     увлекательно."
+user_dict = {"tts": "синтез речи"}
+
+result = handler.process_text(text, cleaners="light_punctuation_cleaners", user_dict=user_dict, keep_delimiters=False)
+```
+```
+'с+интэз р+ечи — +это увлек+ательно.'
+```
+
+In case you want to link your other modules with the handler, then do this when initializing the class instance
+
+```python
+handler = Handler("ru", modules=some_modules_list)
+```
 
 # How to add new module
 
