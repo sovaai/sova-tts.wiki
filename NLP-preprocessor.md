@@ -2,7 +2,7 @@
 
 # Info
 
-Еhe package was created in order to construct, on a modular basis, the text processors necessary to obtain high-quality synthesized speech. At the moment, only Russian language is supported, for which the following modules are implemented:
+This package was created in order to construct, on a modular basis, the text processors necessary to obtain a text prepared for submission to speech synthesis systems. At the moment, only Russian and English languages are supported. There is only basic support for English (see [Basic functionality]()); following modules modules are implemented for Russian:
 
 * Е-to-Э replacement module based on [dictionary](http://dataset.sova.ai/SOVA-TTS/tps_data/e.dict)
 * Е-to-Ё replacement module based on [dictionary](http://dataset.sova.ai/SOVA-TTS/tps_data/yo.dict)
@@ -45,10 +45,38 @@ results in
 ```
 ## Handler
 
-Let us say you need to prepare a text for transfer to the speech synthesis system. There are two options: training and inference. You need the Handler class in both cases.
+Let us say you need to prepare a text for transfer to the speech synthesis system. There are two possible scenarios for you.
 
-### Training
-### Inference
+### Basic functionality
+Let us say you already have a cleaned up and marked up text for training synthesis system. In this case, you only need the basic functionality of the Handler class, such as: 
+* storing a fixed symbolic dictionary
+* conversion to lower case
+* obtaining vectors of sentences based on a symbolic dictionary
+* getting suggestions from vectors
+* some additional cleaning
+
+In that case the following code is enough
+```python
+from tps import Handler
+
+handler = Handler("ru")
+text = "В чащах юга жил бы цитрус? Да, но фальшивый экземпляр!"
+
+result = handler.process_text(text, keep_delimiters=False)
+print(result)
+```
+```
+'в чащах юга жил бы цитрус? да, но фальшивый экземпляр!'
+```
+```python
+vector = handler.text2vec(result)
+print(vector)
+```
+```
+[16, 12, 38, 14, 40, 14, 36, 12, 45, 17, 14, 12, 21, 23, 26, 12, 15, 42, 12, 37, 23, 33, 31, 34, 32, 4, 12, 18, 14, 9, 12, 28, 29, 12, 35, 14, 26, 43, 39, 23, 16, 42, 24, 12, 44, 25, 22, 19, 27, 30, 26, 46, 31, 3]
+```
+
+### Connecting modules 
 
 # How to add new module
 
