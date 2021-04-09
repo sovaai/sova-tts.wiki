@@ -45,7 +45,7 @@ To train a new model, you need to understand what the fields in the config file 
 `validation_files` - path to the list of files for validation  
 
 `charset` - character set, using for text encoding (for more information, see the nlp-preprocessor documentation)   
-`text_handler_cfg` - path to the text handler configuration file. If omitted, the text handler will be created based on the `charset` parameter
+`use_basic_handler`  - whether to use basic or full functionality for chosen charset (language)
 
 `mask_stress` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking stressed words into learning process (passing them unstressed)
 `mask_phonemes` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking phoneme representation of words into learning process (passing them in grapheme representation; works only if phonetization module is presented in the text preprocessing)  
