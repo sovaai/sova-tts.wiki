@@ -47,7 +47,7 @@ To train a new model, you need to understand what the fields in the config file 
 `charset` - character set, using for text encoding (for more information, see the nlp-preprocessor documentation)   
 `use_basic_handler`  - whether to use basic or full functionality for chosen charset (language)
 
-`mask_stress` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking stressed words into learning process (passing them unstressed)
+`mask_stress` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking stressed words into learning process (passing them unstressed)  
 `mask_phonemes` -  Union[float, bool]. If float, the number must be in {0, 1} - the probability of masking phoneme representation of words into learning process (passing them in grapheme representation; works only if phonetization module is presented in the text preprocessing)  
 `word_level_prob` - if True, the stress and phoneme masking will be applied to individual words, otherwise to the entire sentence.
 
