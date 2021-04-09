@@ -120,5 +120,7 @@ handler = Handler("ru", modules=some_modules_list)
 ```
 
 # How to add new module
+The most important thing when creating a new module is to remember that it must inherit from the [Processor](https://github.com/sovaai/sova-tts-tps/blob/master/tps/modules/processor.py) class in order to have a consistent interface with other modules.
 
 # How to add new language
+The key folder when adding a new language or a new character set is folder [symbols](https://github.com/sovaai/sova-tts-tps/tree/master/tps/symbols). If you add a new language, create a file with the name of the language inside, and then do it by analogy with the existing languages.
