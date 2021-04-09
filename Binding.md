@@ -1,1 +1,1 @@
-[sova-tts-binding](https://github.com/sovaai/sova-tts-binding)
+[sova-tts-binding](https://github.com/sovaai/sova-tts-binding) (DEPRECATED)
