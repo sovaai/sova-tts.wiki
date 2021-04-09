@@ -1,4 +1,4 @@
-* Home
+* [Home](https://github.com/sovaai/sova-tts/wiki)
 * Components  
   * [NLP-preprocessor](https://github.com/sovaai/sova-tts/wiki/NLP-preprocessor)
     * [How to use](https://github.com/sovaai/sova-tts/wiki/NLP-preprocessor#info)
