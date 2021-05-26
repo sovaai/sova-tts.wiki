@@ -20,7 +20,7 @@ def cut_checkpoint(checkpoint_path, new_checkpoint_path):
         new_checkpoint_path
     )
 ```
-3. Organize model loading in file [models.py](https://github.com/sovaai/sova-tts/blob/master/models.py)
+3. Organize model loading in [models.py](https://github.com/sovaai/sova-tts/blob/master/models.py)
 4. Launch the service
 
 # New backend
