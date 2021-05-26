@@ -13,5 +13,7 @@ For a more detailed acquaintance with the project, we have prepared pages with d
     * [How to train new model](https://github.com/sovaai/sova-tts/wiki/Engine#info)
     * [Config explanation](https://github.com/sovaai/sova-tts/wiki/Engine#info)
   * [Vocoder](https://github.com/sovaai/sova-tts/wiki/Vocoder)
-  * [Binding](https://github.com/sovaai/sova-tts/wiki/Binding)
+  * [Binding](https://github.com/sovaai/sova-tts/wiki/Binding) 
   * [Service](https://github.com/sovaai/sova-tts/wiki/Service)
+    * [Deploying service](https://github.com/sovaai/sova-tts/wiki/Service/_edit#deploying-service)
+    * [New tacotron voice](https://github.com/sovaai/sova-tts/wiki/Service/_edit#new-tacotron-voice-based-on-sova-tts-engine)
